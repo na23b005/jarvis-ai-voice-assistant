@@ -1,7 +1,13 @@
-elevenlabs
 pyaudio
 openai
-dotenv
+python-dotenv
 pillow
 langchain_community
 langchain
+ollama
+openai-whisper
+SpeechRecognition
+kokoro-onnx
+sounddevice
+soundfile
+mistralai

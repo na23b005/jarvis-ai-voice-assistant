@@ -1,1 +1,10 @@
 .env
+myenv.env
+kokoro-v0_19.onnx
+voices.bin
+temp_recording.wav
+myenv/
+__pycache__/
+*.onnx
+models/
+kokoro-v0_19.onnx

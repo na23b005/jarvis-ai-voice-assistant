@@ -1,4 +1,3 @@
-from elevenlabs.conversational_ai.conversation import ClientTools
 from langchain_community.tools import DuckDuckGoSearchRun
 import os
 import requests
@@ -76,8 +75,105 @@ def generate_image(parameters):
     image.save(file_path)
 
 
-client_tools = ClientTools()
-client_tools.register("searchWeb", searchWeb)
-client_tools.register("saveToTxt", save_to_txt)
-client_tools.register("createHtmlFile", create_html_file)
-client_tools.register("generateImage", generate_image)
+available_tools = {
+    "searchWeb": searchWeb,
+    "saveToTxt": save_to_txt,
+    "createHtmlFile": create_html_file,
+    "generateImage": generate_image,
+}
+
+ollama_tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "searchWeb",
+            "description": "Search the web for a given query and return matching search results snippet.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "The query to search the web for."
+                    }
+                },
+                "required": ["query"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "saveToTxt",
+            "description": "Create or append text data to a local text file.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "filename": {
+                        "type": "string",
+                        "description": "The path or name of the text file to write to."
+                    },
+                    "data": {
+                        "type": "string",
+                        "description": "The text content to append to the file."
+                    }
+                },
+                "required": ["filename", "data"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "createHtmlFile",
+            "description": "Create a new local HTML file with a title and content body.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "filename": {
+                        "type": "string",
+                        "description": "The path or name of the HTML file to create (e.g., 'index.html')."
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The title of the HTML document."
+                    },
+                    "data": {
+                        "type": "string",
+                        "description": "The HTML content/body to insert inside the page."
+                    }
+                },
+                "required": ["filename", "title", "data"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "generateImage",
+            "description": "Generate an image using DALL-E-3 based on a text prompt and save it locally.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "prompt": {
+                        "type": "string",
+                        "description": "A detailed descriptive text prompt of the image to generate."
+                    },
+                    "filename": {
+                        "type": "string",
+                        "description": "The filename (e.g. 'dog') to save the image as."
+                    },
+                    "size": {
+                        "type": "string",
+                        "description": "The resolution of the generated image. Defaults to '1024x1024'.",
+                        "enum": ["256x256", "512x512", "1024x1024"]
+                    },
+                    "save_dir": {
+                        "type": "string",
+                        "description": "The directory where the image should be saved. Defaults to 'generated_images'."
+                    }
+                },
+                "required": ["prompt", "filename"]
+            }
+        }
+    }
+]
